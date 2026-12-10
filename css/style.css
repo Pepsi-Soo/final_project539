@@ -7,9 +7,12 @@
      https://fonts.google.com/specimen/Libre+Franklin
    - CSS Scroll Snap: https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type
    - CSS Masking (reflections): https://developer.mozilla.org/en-US/docs/Web/CSS/mask-image
-   - Backdrop blur (modal frosted glass): https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter
+   - Backdrop blur: https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter
    - Native dialog backdrop: https://developer.mozilla.org/en-US/docs/Web/CSS/::backdrop
    - Focus-within dropdown: https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-within
+   - Disabled & :not() pseudo-classes: https://developer.mozilla.org/en-US/docs/Web/CSS/:disabled
+   - Radial gradient: https://developer.mozilla.org/en-US/docs/Web/CSS/gradient/radial-gradient
+   - Negative z-index stacking: https://developer.mozilla.org/en-US/docs/Web/CSS/z-index
 */
 
 
@@ -65,7 +68,7 @@ button {
 }
 
 /* 3. Header & Works Index */
-.museum-header {
+.site-header {
     position: relative;
     z-index: 10;
     padding: 0.9rem 1.25rem 0;
@@ -73,7 +76,7 @@ button {
     background: linear-gradient(180deg, rgba(8, 6, 5, 0.75) 0%, transparent 100%);
 }
 
-.curatorial-rail {
+.header-inner {
     max-width: 1320px;
     margin: 0 auto;
     padding-bottom: 0.75rem;
@@ -83,26 +86,25 @@ button {
     gap: 1rem;
 }
 
-.rail-meta {
+.header-meta {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: #BEB4A6;
 }
 
-.rail-dot {
+.header-sep {
     color: #E2B96F;
 }
 
 /* Dropdown opens on hover or keyboard focus */
 .index-menu-wrap {
     position: relative;
-    flex-shrink: 0;
-    padding-bottom: 0.4rem;
-    margin-bottom: -0.4rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: -0.5rem;
 }
 
 .index-toggle {
@@ -111,9 +113,8 @@ button {
     background: transparent;
     color: #F3EDE3;
     font-family: "Jacques Francois", Georgia, serif;
-    font-size: 1.08rem;
+    font-size: 1.1rem;
     letter-spacing: 0.04em;
-    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -154,16 +155,16 @@ button {
 .index-item-btn {
     width: 100%;
     display: grid;
-    grid-template-columns: 2.1rem 1fr auto;
+    grid-template-columns: 2rem 1fr auto;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.58rem 0.7rem;
+    padding: 0.6rem 0.75rem;
     border: 0;
     border-radius: 4px;
     background: transparent;
     color: #F3EDE3;
     text-align: left;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     cursor: pointer;
 }
 
@@ -179,7 +180,7 @@ button {
 }
 
 .index-item-num {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: #E2B96F;
     font-weight: 600;
 }
@@ -190,7 +191,7 @@ button {
 }
 
 .index-item-month {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     color: #BEB4A6;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -203,23 +204,23 @@ main {
     flex-direction: column;
 }
 
-.exhibition-plaque {
+.page-banner {
     max-width: 1320px;
     margin: 0 auto;
-    padding: 1.4rem 1.25rem 0.9rem;
+    padding: 1.5rem 1.25rem 1rem;
     text-align: center;
 }
 
 .exhibition-title {
     margin: 0;
     font-family: "Rye", Georgia, serif;
-    font-size: 2.15rem;
+    font-size: 2.2rem;
     font-weight: 400;
-    letter-spacing: 0.015em;
-    line-height: 1.08;
+    line-height: 1.1;
 }
 
 .exhibition-title em {
+    font-style: italic;
     color: #E2B96F;
 }
 
@@ -240,7 +241,7 @@ main {
 /* 5. Month Timeline */
 .timeline-shell {
     position: relative;
-    height: 4.7rem;
+    height: 4.75rem;
     overflow: hidden;
 }
 
@@ -248,7 +249,7 @@ main {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 1.28rem;
+    bottom: 1.25rem;
     height: 1px;
     background: linear-gradient(90deg, transparent, #E2B96F, transparent);
 }
@@ -265,12 +266,11 @@ main {
 
 .timeline-node {
     width: 185px;
-    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.45rem;
-    padding: 0 0.5rem 0.08rem;
+    padding: 0 0.5rem 0.1rem;
     border: 0;
     background: transparent;
     cursor: pointer;
@@ -278,12 +278,11 @@ main {
 
 .timeline-node-label {
     font-family: "Jacques Francois", Georgia, serif;
-    font-size: 0.96rem;
+    font-size: 1rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #BEB4A6;
     opacity: 0.7;
-    white-space: nowrap;
 }
 
 .timeline-node-dot {
@@ -308,8 +307,7 @@ main {
 }
 
 .timeline-node[aria-current="true"] .timeline-node-label {
-    font-size: 1.22rem;
-    font-weight: 500;
+    font-size: 1.2rem;
     color: #E2B96F;
     opacity: 1;
 }
@@ -320,7 +318,7 @@ main {
     background: #E2B96F;
     border: 2px solid #15120E;
     opacity: 1;
-    box-shadow: 0 0 0 2px #E2B96F, 0 0 14px rgba(226, 185, 111, 0.55);
+    box-shadow: 0 0 0 2px #E2B96F;
 }
 
 /* 6. Gallery Wall, Frames & Floor */
@@ -347,7 +345,7 @@ main {
     left: 0;
     right: 0;
     bottom: -150px;
-    height: 253px;
+    height: 245px;
     z-index: -1;
     border-top: 1px solid rgba(226, 185, 111, 0.28);
     background: linear-gradient(180deg, #241D17, #0B0907);
@@ -362,7 +360,6 @@ main {
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     padding: 1.1rem 38% 1rem;
-    scrollbar-width: none;
 }
 
 .photo-card {
@@ -383,21 +380,8 @@ main {
     transform: scale(1.04) translateY(-8px);
 }
 
-/* Soft shadow under each frame (order: 2 places it between frame and reflection) */
-.photo-card::after {
-    content: "";
-    order: 2;
-    width: 84%;
-    height: 13px;
-    margin-top: 10px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.55);
-    filter: blur(4px);
-}
-
 /* Photo frame */
 .photo-trigger {
-    order: 1;
     width: 100%;
     padding: 12px 12px 10px;
     border: 4px solid #2D241D;
@@ -410,10 +394,6 @@ main {
 
 .photo-trigger:hover {
     border-color: #E2B96F;
-}
-
-.photo-frame-inner {
-    display: block;
 }
 
 .photo-frame-inner img {
@@ -432,14 +412,13 @@ main {
 
 .photo-placard-title {
     font-family: "Jacques Francois", Georgia, serif;
-    font-size: 1.02rem;
-    font-weight: 600;
+    font-size: 1rem;
     color: #131516;
     line-height: 1.2;
 }
 
 .photo-placard-meta {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
     color: #8E3F0E;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -449,14 +428,12 @@ main {
 
 /* Floor reflection */
 .photo-reflection {
-    order: 3;
     width: 100%;
-    height: 78px;
-    margin-top: -2px;
+    height: 75px;
+    margin-top: 10px;
     padding: 0 14px;
     overflow: hidden;
-    opacity: 0.42;
-    filter: blur(1.3px);
+    opacity: 0.4;
     mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 92%);
 }
 
@@ -487,7 +464,6 @@ main {
     font-weight: 600;
     letter-spacing: 0.14em;
     color: #E2B96F;
-    white-space: nowrap;
 }
 
 /* Shared round/pill button styles */
@@ -537,19 +513,17 @@ main {
     cursor: not-allowed;
 }
 
-/* 8. Story Modal (native <dialog> with frosted glass ::backdrop) */
+/* 8. Story Modal (native <dialog> with blurred ::backdrop) */
 .story-modal {
     width: 92%;
     max-width: 940px;
     max-height: 90%;
-    margin: auto;
     padding: 0;
     border: 1px solid rgba(226, 185, 111, 0.28);
     border-radius: 8px;
     background: #1D1813;
     color: #F3EDE3;
     box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
-    overflow-y: auto;
 }
 
 .story-modal::backdrop {
@@ -559,7 +533,6 @@ main {
 
 .story-card {
     display: grid;
-    grid-template-columns: 1fr;
 }
 
 .story-media {
@@ -578,10 +551,10 @@ main {
 }
 
 .story-body {
-    padding: 1.6rem 1.6rem 1.35rem;
+    padding: 1.5rem 1.5rem 1.25rem;
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 1rem;
 }
 
 .story-top-row {
@@ -625,7 +598,7 @@ main {
 }
 
 .story-month {
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #BEB4A6;
@@ -653,9 +626,7 @@ main {
 .story-description {
     margin: 0;
     font-family: "Jost", Arial, sans-serif;
-    font-size: 1.08rem;
-    font-weight: 400;
-    letter-spacing: 0.015em;
+    font-size: 1.1rem;
     line-height: 1.75;
 }
 
@@ -674,9 +645,8 @@ main {
     border: 1px solid rgba(226, 185, 111, 0.28);
     background: transparent;
     color: #F3EDE3;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     font-weight: 500;
-    white-space: nowrap;
 }
 
 .story-nav-btn:hover:not(:disabled) {
@@ -699,7 +669,7 @@ main {
 /* 9. Back to Top & Footer */
 .back-to-top-wrap {
     background: #0B0907;
-    padding: 0.2rem 1.25rem 1.15rem;
+    padding: 0.25rem 1.25rem 1.15rem;
     display: flex;
     justify-content: flex-end;
 }
@@ -733,7 +703,6 @@ main {
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     font-size: 0.88rem;
-    letter-spacing: 0.04em;
 }
 
 .site-footer p,
@@ -760,14 +729,14 @@ main {
 
 /* 10. Media Queries (768px, 980px, 1120px) */
 @media (min-width: 768px) {
-    .rail-meta {
+    .header-meta {
         gap: 0.75rem;
         font-size: 0.78rem;
         letter-spacing: 0.2em;
     }
 
     .index-toggle {
-        font-size: 1.12rem;
+        font-size: 1.15rem;
     }
 
     .index-dropdown {
@@ -782,12 +751,15 @@ main {
         width: 220px;
     }
 
-    .museum-header {
-        padding: 1.15rem 2.5rem 0;
+    .site-header {
+        padding-top: 1.15rem;
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
     }
 
-    .exhibition-plaque {
-        padding: 1.4rem 2.5rem 0.9rem;
+    .page-banner {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
     }
 
     .photo-card {
@@ -796,7 +768,7 @@ main {
 
     .gallery-track {
         gap: 2.25rem;
-        padding: 1.35rem 38% 1rem;
+        padding-top: 1.35rem;
     }
 
     .browse-controls {
@@ -833,7 +805,7 @@ main {
     }
 
     .story-body {
-        padding: 2.1rem;
+        padding: 2rem;
     }
 
     .back-to-top-wrap {
@@ -867,7 +839,7 @@ main {
 
     .gallery-track {
         gap: 3rem;
-        padding: 1.5rem 38% 1rem;
+        padding-top: 1.5rem;
     }
 }
 
